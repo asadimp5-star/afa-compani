@@ -46,6 +46,13 @@
   
 </div>
 
+
+@auth
+   <div class="col-lg-1 d-flex justify-content-center">
+        <a href="{{ route('cart') }}"><i class="fa fa-shopping-cart text-danger fs-3"></i></a>
+   </div>
+@endauth
+
  </div>
  </div> 
 </nav>

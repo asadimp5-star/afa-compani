@@ -57,6 +57,11 @@ class HomeController extends Controller
         return view('admin.admin-profile.admin-profile');
     }
 
+    public function cart()
+    {
+        return view('admin.cart');
+    }
+
     //front client
 
     public function home()

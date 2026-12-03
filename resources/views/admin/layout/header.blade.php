@@ -8,9 +8,9 @@
         </section>
 
         
-        <section class="d-flex">
-            <section class="col-7 col-md-9">
-            <nav class="navbar navbar-expand-xl navbar-dark rounded-5 bg-info col-sm-9 col-md-10" aria-label="Sixth navbar example">
+        <section class="d-flex  justify-content-around">
+            <section>
+            <nav class="navbar navbar-expand-xl navbar-dark rounded-5 bg-info col-sm-9 col-md-10 col-lg-12" aria-label="Sixth navbar example">
                 <div class="container-fluid">
                                         <a class="navbar-brand shabnam @yield('hom')" href="{{ route('/admin') }}">صفحه اصلی</a>
                                         <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"         data-bs-target="#navbarsExample06" aria-controls="navbarsExample06" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,6 +20,9 @@
                             <ul class="navbar-nav me-auto mb-2 mb-xl-0">
                                 <li class="nav-item"> 
                                     <a class="nav-link shabnam @yield('pos')" aria-current="page" href="{{ route('admin.posts.post') }}">مقالات</a>
+                                </li>
+                                <li class="nav-item"> 
+                                    <a class="nav-link shabnam @yield('car')" aria-current="cart" href="{{ route('cart') }}">سبد خرید</a>
                                 </li>
                                 <li class="nav-item ">
                                     <a class="nav-link shabnam @yield('membe')" href="{{ route('admin.users.user') }}">اعضای شرکت</a>
@@ -39,7 +42,7 @@
                                     <li>
                                         <form action="{{ route('logOute') }}" method="post">
                                             @csrf
-                                            <button type="submit" class="dropdown-item shabnam">خروج</a>
+                                            <button type="submit" class="dropdown-item shabnam">خروج</button>
                                         </form>
                                         
                                     </li>
@@ -56,7 +59,7 @@
             
 
             </section>
-            <section>
+            <section class="col-1">
                     <a href="{{ route('/admin') }}" class="text-decoration-none">
                    
                       <img  src="{{ asset('assets/company-image/photo_2017-08-08_18-19-421.jpg') }}" class="img-thumbnail" alt="image logo" width="90" height="60">     

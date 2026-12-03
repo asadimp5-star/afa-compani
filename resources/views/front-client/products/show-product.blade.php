@@ -65,12 +65,17 @@
 
                     <h3 class="shabnam fw-bold">{{ $item->product_code }}</h3> 
                     <hr>
+                    
+                    <h5 class="shabnam text-success fw-bold">قیمت</h5>
+
+                    <h3 class="shabnam fw-bold">{{ number_format($item->price) }} تومان </h3>
+                    <hr>
                     <h5 class="shabnam text-success fw-bold">{{ __('content.Features') }}</h5>
 
                     <p class="card-text fs-5 yekan">{!! nl2br(e($item->description)) !!}</p> 
                    
-                   
-                    <a href="{{ route('index.cuntactUs') }}" class="btn btn-outline-info mt-1">{{ __('content.Call to purchase') }}</a>
+                   <livewire:add-to-cart-button :categoryId="$item->id"/>
+
                     
                   
 

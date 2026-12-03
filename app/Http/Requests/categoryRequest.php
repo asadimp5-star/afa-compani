@@ -32,6 +32,8 @@ class CategoryRequest extends FormRequest
             'delete_imge'=> 'nullable|boolean',
             'product_type'=> 'nullable|in:0,1,2,3',
             'product_code' => 'nullable|max:100',
+            'price' => 'nullable|max:100',
+            'stock' => 'nullable|max:100',
             
 
             'fa' => 'nullable|array',

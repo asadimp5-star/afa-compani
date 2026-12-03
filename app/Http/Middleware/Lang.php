@@ -19,6 +19,12 @@ class Lang
      */
     public function handle(Request $request, Closure $next): Response
     {
+        
+
+
+        if ($request->is('livewire/*')){
+        return $next($request);
+        }
 
        
         if($request->path()=='/' || empty($request->segment(1)))
@@ -29,6 +35,8 @@ class Lang
         $locale = $request->segment(1);
         
         if(!array_key_exists($locale ,config('app.locales'))){
+
+        
            $segment = $request->segments();
             
             

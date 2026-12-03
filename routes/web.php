@@ -13,6 +13,10 @@ use App\Http\Controllers\Auth\AuthenticController;
 use App\Http\Controllers\Auth\ForgetEmailController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\Admin;
+use App\Livewire\AddToCartButton;
+use App\Livewire\Admin\ShopSetting;
+use App\Livewire\CartDrawer;
+use App\Livewire\CheckoutForm;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +32,16 @@ Route::prefix('admin')->middleware(['Admin'])->group(function(){
     Route::get('/',[HomeController::class,'index'])->name('/admin');
     Route::post('/show-message/{item}',[MessageController::class,'index'])->name('admin.message.index');
     Route::delete('/delet/{item}',[MessageController::class,'destroy'])->name('admin.message.destroy');
+    Route::get('/cart',[HomeController::class,'cart'])->name('cart');
+
+
+    Route::get('/add',AddToCartButton::class)->name('add');
+    Route::get('/checkout',CheckoutForm::class)->name('checkout');
+    Route::post('/cart-drawer',CartDrawer::class)->name('drawer');
+    Route::post('/shop-setting',ShopSetting::class)->name('shop');
+    Route::get('/checkout/success/{order_number}', function ($order_number) {
+    return view('checkout-success', ['order_number' => $order_number]);
+    })->name('checkout.success');
 
 
     Route::prefix('/posts')->group(function(){

@@ -4,11 +4,10 @@
 
 <main>
 
-    
 
-    @yield('content')
+ @yield('content')
 
-
+ 
 </main>
 
 @include('front-client.layout.footer')

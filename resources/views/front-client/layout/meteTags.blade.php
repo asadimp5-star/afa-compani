@@ -6,6 +6,8 @@
     @include('front-client.layout.links')
 
     <title>@yield('title')</title>
+    @livewireStyles
+
 </head>
 
 @if (app()->getLocale() == 'en')

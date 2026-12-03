@@ -6,6 +6,7 @@
     @include('admin.layout.links')
     
     <title>@yield('title')</title>
+    @livewireStyles
 </head>
-@livewireStyles
+
 <body class="bg-body-tertiary ">
