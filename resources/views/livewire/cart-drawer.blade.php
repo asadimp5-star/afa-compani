@@ -47,7 +47,7 @@
             <span>{{ number_format($cart->total) }} تومان</span>
 
         </div>
-        <a href="#" class="block text-center bg-success text-white p-3 py-3 mt-3 rounded" style="text-decoration: none;">
+        <a href="{{ route('checkoutform') }}" class="block text-center bg-success text-white p-3 py-3 mt-3 rounded" style="text-decoration: none;">
             ادامه و ثبت سفارش
         </a>  
     @endif

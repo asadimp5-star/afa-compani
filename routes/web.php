@@ -33,6 +33,7 @@ Route::prefix('admin')->middleware(['Admin'])->group(function(){
     Route::post('/show-message/{item}',[MessageController::class,'index'])->name('admin.message.index');
     Route::delete('/delet/{item}',[MessageController::class,'destroy'])->name('admin.message.destroy');
     Route::get('/cart',[HomeController::class,'cart'])->name('cart');
+    Route::get('/checkout-form',[HomeController::class,'checkoutform'])->name('checkoutform');
 
 
     Route::get('/add',AddToCartButton::class)->name('add');

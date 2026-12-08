@@ -61,6 +61,10 @@ class HomeController extends Controller
     {
         return view('admin.cart');
     }
+    public function checkoutform()
+    {
+        return view('admin.checkout-form');
+    }
 
     //front client
 

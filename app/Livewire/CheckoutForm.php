@@ -2,12 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Models\Cart;
 use App\Services\CheckoutService;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class CheckoutForm extends Component
 {
+
+    public $cart;
 
     public function mount()
     {
@@ -16,15 +19,16 @@ class CheckoutForm extends Component
             session()->flash('error','پروفایل تکمیل گردد');
             return to_route('admin.settings.show');
         }
+        $this->cart = Cart::with('items.category')->where('user_id', Auth::id())
+                                                  ->where('status', 0)->first();
 
     }
-
     public function subnmit(CheckoutService $checkoutService)
     {
         $user = Auth::user();
         $cart = $user->cart;
 
-        if(!$cart || $cart->item->isEmpty())
+        if(!$cart || $cart->items->isEmpty())
         {
             session()->flash('error','سبد خالیست');
             return;
@@ -41,7 +45,7 @@ class CheckoutForm extends Component
         return view('livewire.checkout-form',[
             'user'=> $user,
             'cart'=> $cart,
-            'subtotal'=> $cart ? $cart->items->sum(fn($item) => $item->price * $item->quantity) : 0 
+            'subtotal'=> $cart ? $cart->items->sum(fn($items) => $items->price * $items->quantity) : 0 
         ]);
     }
 }
